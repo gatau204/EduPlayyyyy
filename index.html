@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduPlay – Belajar Seru!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ─── DEVICE FRAME (iPhone 16 look on desktop/laptop) ─── -->
+  <div class="device-frame" id="deviceFrame">
+    <div class="dynamic-island"></div>
+    <div class="side-btn btn-mute"></div>
+    <div class="side-btn btn-vol-up"></div>
+    <div class="side-btn btn-vol-down"></div>
+    <div class="side-btn btn-power"></div>
+
+  <!-- ─── SCREEN ─── -->
+  <div class="screen" id="screen">
+
+        <!-- ════════════════════ PAGE: SPLASH ════════════════════ -->
+        <div class="page active" id="page-splash">
+          <div class="splash-bg"></div>
+          <div class="splash-content">
+            <div class="splash-logo">
+              <span class="logo-icon">🎓</span>
+              <h1 class="logo-text">EduPlay</h1>
+            </div>
+            <div class="mascot-wrap" id="splashMascot">
+              <div class="mascot">🌞</div>
+              <div class="mascot-bubble" id="mascotBubble">Halo teman-teman! 👋</div>
+            </div>
+            <div class="splash-loader">
+              <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+              <p class="loader-text" id="loaderText">Memuat dunia seru…</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ════════════════════ PAGE: AUTH ════════════════════ -->
+        <div class="page" id="page-auth">
+          <div class="auth-bg"></div>
+          <div class="auth-top">
+            <div class="mascot-sm bounce">🌞</div>
+            <h1 class="auth-title">EduPlay</h1>
+            <p class="auth-sub">Belajar itu seru bareng Kibo!</p>
+          </div>
+          <div class="auth-card glass">
+            <!-- Tab switcher -->
+            <div class="tab-row">
+              <button class="tab-btn active" id="tabLogin" onclick="switchTab('login')">Masuk</button>
+              <button class="tab-btn" id="tabRegister" onclick="switchTab('register')">Daftar</button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <div id="formLogin">
+              <div class="input-group">
+                <span class="input-icon">👤</span>
+                <input type="text" id="loginUser" placeholder="Username" class="inp" />
+              </div>
+              <div class="input-group">
+                <span class="input-icon">🔒</span>
+                <input type="password" id="loginPass" placeholder="Password" class="inp" />
+              </div>
+              <p class="form-err" id="loginErr"></p>
+              <button class="btn-primary bounce-btn" onclick="doLogin()">Ayo Masuk! 🚀</button>
+            </div>
+
+            <!-- REGISTER FORM -->
+            <div id="formRegister" style="display:none">
+              <div class="input-group">
+                <span class="input-icon">✏️</span>
+                <input type="text" id="regUser" placeholder="Username" class="inp" />
+              </div>
+              <div class="input-group">
+                <span class="input-icon">📧</span>
+                <input type="email" id="regEmail" placeholder="Email" class="inp" />
+              </div>
+              <div class="input-group">
+                <span class="input-icon">🔒</span>
+                <input type="password" id="regPass" placeholder="Password (min 6)" class="inp" />
+              </div>
+              <div class="input-group">
+                <span class="input-icon">🔑</span>
+                <input type="password" id="regPass2" placeholder="Ulangi Password" class="inp" />
+              </div>
+              <p class="form-err" id="regErr"></p>
+              <button class="btn-primary bounce-btn" onclick="doRegister()">Daftar Sekarang! ✨</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ════════════════════ PAGE: HOME ════════════════════ -->
+        <div class="page" id="page-home">
+          <div class="home-header glass">
+            <div class="home-greeting">
+              <p class="greeting-sub">Selamat datang,</p>
+              <p class="greeting-name" id="greetName">Teman!</p>
+            </div>
+            <div class="home-avatar" id="homeAvatar" onclick="goPage('profile')">🦊</div>
+          </div>
+
+          <!-- XP Bar -->
+          <div class="xp-card glass">
+            <div class="xp-row">
+              <span class="xp-label">⭐ <span id="homePoints">0</span> pts</span>
+              <span class="xp-level">Level <span id="homeLevel">1</span></span>
+              <span class="xp-streak">🔥 <span id="homeStreak">0</span> hari</span>
+            </div>
+            <div class="xp-bar-wrap">
+              <div class="xp-bar-fill" id="homeXpBar" style="width:0%"></div>
+            </div>
+            <p class="xp-hint" id="homeXpHint">0 / 100 XP ke Level 2</p>
+          </div>
+
+          <!-- Game Cards -->
+          <p class="section-title">🎮 Pilih Permainan</p>
+          <div class="game-cards">
+            <div class="game-card float-card" style="--clr:#a8edea" onclick="goPage('reading')">
+              <div class="gc-icon">📖</div>
+              <div class="gc-info">
+                <h3>Menyusun Kata</h3>
+                <p>Susun huruf dengan benar!</p>
+              </div>
+              <div class="gc-badge">Ayo Bermain</div>
+            </div>
+            <div class="game-card float-card" style="--clr:#ffecd2;animation-delay:.2s" onclick="goPage('math')">
+              <div class="gc-icon">🔢</div>
+              <div class="gc-info">
+                <h3>Berhitung</h3>
+                <p>Hitung dengan gambar!</p>
+              </div>
+              <div class="gc-badge">Ayo Bermain</div>
+            </div>
+            <div class="game-card float-card" style="--clr:#d4b8f0;animation-delay:.4s" onclick="goPage('challenge')">
+              <div class="gc-icon">⚡</div>
+              <div class="gc-info">
+                <h3>Challenge</h3>
+                <p>Time-attack 60 detik!</p>
+              </div>
+              <div class="gc-badge gc-hot">HOT 🔥</div>
+            </div>
+          </div>
+
+          <!-- Quick Stats -->
+          <p class="section-title">📊 Statistik</p>
+          <div class="stats-row">
+            <div class="stat-box glass">
+              <div class="stat-num" id="statRead">0</div>
+              <div class="stat-lbl">Menyusun kata</div>
+            </div>
+            <div class="stat-box glass">
+              <div class="stat-num" id="statMath">0</div>
+              <div class="stat-lbl">Berhitung</div>
+            </div>
+            <div class="stat-box glass">
+              <div class="stat-num" id="statChall">0</div>
+              <div class="stat-lbl">Challenge</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ════════════════════ PAGE: PROFILE ════════════════════ -->
+        <div class="page" id="page-profile">
+          <div class="page-header glass">
+            <button class="back-btn" onclick="goPage('home')">←</button>
+            <h2>Profilku</h2>
+            <div></div>
+          </div>
+          <div class="profile-body">
+            <!-- Avatar picker -->
+            <div class="avatar-big" id="bigAvatar">🌞</div>
+            <p class="avatar-choose-lbl">Pilih Avatarmu:</p>
+            <div class="avatar-grid" id="avatarGrid"></div>
+
+            <div class="profile-card glass">
+              <div class="profile-row"><span>👤 Username</span><span id="profUser">-</span></div>
+              <div class="profile-row"><span>📧 Email</span><span id="profEmail">-</span></div>
+              <div class="profile-row"><span>⭐ Poin</span><span id="profPoints">0</span></div>
+              <div class="profile-row"><span>🏅 Level</span><span id="profLevel">1</span></div>
+              <div class="profile-row"><span>🔥 Streak</span><span id="profStreak">0 hari</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ════════════════════ PAGE: REWARDS ════════════════════ -->
+        <div class="page" id="page-rewards">
+          <div class="page-header glass">
+            <button class="back-btn" onclick="goPage('home')">←</button>
+            <h2>Reward Gallery</h2>
+            <div></div>
+          </div>
+          <div class="rewards-body">
+            <div class="badges-grid" id="badgesGrid"></div>
+          </div>
+        </div>
+
+        <!-- ════════════════════ PAGE: LEADERBOARD ════════════════════ -->
+        <div class="page" id="page-leaderboard">
+          <div class="page-header glass">
+            <button class="back-btn" onclick="goPage('home')">←</button>
+            <h2>Papan Peringkat</h2>
+            <div></div>
+          </div>
+          <div class="lb-body" id="lbBody"></div>
+        </div>
+
+        <!-- ════════════════════ PAGE: READING GAME ════════════════════ -->
+        <div class="page" id="page-reading">
+          <div class="page-header glass">
+            <button class="back-btn" onclick="confirmExit('home')">←</button>
+            <h2>Game Menyusun Kata</h2>
+            <div class="game-score-badge">⭐ <span id="readScore">0</span></div>
+          </div>
+          <div class="game-body" id="readingBody">
+            <div class="question-counter">Soal <span id="readQ">1</span> / 10</div>
+            <div class="word-image-wrap">
+              <div class="word-image" id="readImage">🍎</div>
+              <p class="word-hint" id="readHint">Apa nama buah ini?</p>
+            </div>
+            <!-- Answer slots -->
+            <div class="drop-zone" id="dropZone"></div>
+            <!-- Draggable letters -->
+            <div class="letters-tray" id="lettersTray"></div>
+            <button class="btn-check" onclick="checkReadingAnswer()">Cek Jawaban ✔️</button>
+          </div>
+        </div>
+
+        <!-- ════════════════════ PAGE: MATH GAME ════════════════════ -->
+        <div class="page" id="page-math">
+          <div class="page-header glass">
+            <button class="back-btn" onclick="confirmExit('home')">←</button>
+            <h2>Game Berhitung</h2>
+            <div class="game-score-badge">⭐ <span id="mathScore">0</span></div>
+          </div>
+          <div class="game-body" id="mathBody">
+            <div class="question-counter">Soal <span id="mathQ">1</span> / 10</div>
+            <div class="math-question-area">
+              <div class="math-visuals" id="mathVisuals"></div>
+              <p class="math-equation" id="mathEq"></p>
+            </div>
+            <div class="math-choices" id="mathChoices"></div>
+          </div>
+        </div>
+
+        <!-- ════════════════════ PAGE: CHALLENGE ════════════════════ -->
+        <div class="page" id="page-challenge">
+          <div class="page-header glass">
+            <button class="back-btn" onclick="confirmExit('home')">←</button>
+            <h2>⚡ Challenge</h2>
+            <div class="timer-badge" id="challengeTimer">60</div>
+          </div>
+          <div class="game-body" id="challengeBody">
+            <div class="challenge-score-row">
+              <span>🎯 Skor: <strong id="challScore">0</strong></span>
+              <span>✅ Benar: <strong id="challRight">0</strong></span>
+            </div>
+            <div id="challQuestion" class="chall-question-area"></div>
+          </div>
+        </div>
+
+        <!-- ════════════════════ BOTTOM NAVBAR ════════════════════ -->
+        <nav class="bottom-nav glass" id="bottomNav">
+          <button class="nav-item active" data-page="home" onclick="goPage('home')">
+            <span class="nav-icon">🎮</span><span class="nav-lbl">Home</span>
+          </button>
+          <button class="nav-item" data-page="rewards" onclick="goPage('rewards')">
+            <span class="nav-icon">🎁</span><span class="nav-lbl">Reward</span>
+          </button>
+          <button class="nav-item" data-page="leaderboard" onclick="goPage('leaderboard')">
+            <span class="nav-icon">🏆</span><span class="nav-lbl">Rank</span>
+          </button>
+          <button class="nav-item" onclick="doLogout()">
+            <span class="nav-icon">👋</span><span class="nav-lbl">Keluar</span>
+          </button>
+        </nav>
+
+      <!-- ─── MODALS ─── -->
+
+      <!-- Result Modal -->
+      <div class="modal-overlay" id="modalOverlay" style="display:none">
+        <div class="modal-box glass" id="modalBox">
+          <div class="modal-icon" id="modalIcon">🎉</div>
+          <h2 class="modal-title" id="modalTitle">Hebat!</h2>
+          <p class="modal-msg" id="modalMsg"></p>
+          <button class="btn-primary" id="modalBtn" onclick="closeModal()">Lanjut!</button>
+        </div>
+      </div>
+
+      <!-- Confetti Canvas -->
+      <canvas id="confettiCanvas"></canvas>
+
+      </div><!-- /screen -->
+  </div><!-- /device-frame -->
+
+
+  <!-- SPEECH SYSTEM -->
+<script>
+
+let indoVoice = null;
+
+// LOAD VOICE
+function loadVoices() {
+  const voices = window.speechSynthesis.getVoices();
+
+  // cari voice Indonesia perempuan
+  indoVoice = voices.find(v =>
+    v.lang === "id-ID"
+  );
+
+  // fallback
+  if (!indoVoice) {
+    indoVoice = voices.find(v =>
+      v.lang.includes("id")
+    );
+  }
+}
+
+// jalankan saat voice siap
+speechSynthesis.onvoiceschanged = loadVoices;
+
+loadVoices();
+
+
+// EJAAN HURUF INDONESIA
+const indoLetters = {
+  A:"A",
+  B:"B",
+  C:"Ce",
+  D:"De",
+  E:"E",
+  F:"Ef",
+  G:"Ge",
+  H:"Ha",
+  I:"I",
+  J:"Je",
+  K:"Ka",
+  L:"El",
+  M:"Em",
+  N:"En",
+  O:"O",
+  P:"P",
+  Q:"Ki",
+  R:"Er",
+  S:"Es",
+  T:"Te",
+  U:"U",
+  V:"Ve",
+  W:"We",
+  X:"Eks",
+  Y:"Ye",
+  Z:"Zet"
+};
+
+
+// SUARA HURUF
+function speakLetter(letter){
+
+  speechSynthesis.cancel();
+
+  const text = indoLetters[letter] || letter;
+
+  const speech = new SpeechSynthesisUtterance(text);
+
+  speech.lang = "id-ID";
+  speech.rate = 0.8;
+  speech.pitch = 1.5;
+  speech.volume = 1;
+
+  if (indoVoice) {
+    speech.voice = indoVoice;
+  }
+
+  speechSynthesis.speak(speech);
+}
+
+
+// SUARA KATA
+function speakWord(word){
+
+  speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(word);
+
+  speech.lang = "id-ID";
+  speech.rate = 0.7;
+  speech.pitch = 1.4;
+  speech.volume = 1;
+
+  if (indoVoice) {
+    speech.voice = indoVoice;
+  }
+
+  speechSynthesis.speak(speech);
+}
+
+function speakMathQuestion(q){
+
+  const em = q.em;
+
+  let namaBenda = "benda";
+
+  if(em.includes("🍎")){
+    namaBenda = "apel";
+  }
+
+  else if(em.includes("🍌")){
+    namaBenda = "pisang";
+  }
+
+  else if(em.includes("🍊")){
+    namaBenda = "jeruk";
+  }
+
+  else if(em.includes("🍇")){
+    namaBenda = "anggur";
+  }
+
+  else if(em.includes("🍓")){
+    namaBenda = "stroberi";
+  }
+
+  else if(em.includes("🐱")){
+    namaBenda = "kucing";
+  }
+
+  else if(em.includes("🐠")){
+    namaBenda = "ikan";
+  }
+
+  else if(em.includes("🐸")){
+    namaBenda = "katak";
+  }
+
+  else if(em.includes("🐰")){
+    namaBenda = "kelinci";
+  }
+
+  else if(em.includes("🐔")){
+    namaBenda = "ayam";
+  }
+
+  let kalimat = "";
+
+  if(q.op === "+"){
+
+    kalimat =
+      `${q.a} ${namaBenda} ditambah ${q.b} ${namaBenda}, hasilnya berapa`;
+
+  } else {
+
+    kalimat =
+      `${q.a} ${namaBenda} dikurangi ${q.b} ${namaBenda}, hasilnya berapa`;
+
+  }
+
+  speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(kalimat);
+
+  speech.lang = "id-ID";
+  speech.rate = 0.75;
+  speech.pitch = 1.4;
+  speech.volume = 1;
+
+  if(indoVoice){
+    speech.voice = indoVoice;
+  }
+
+  speechSynthesis.speak(speech);
+}
+</script>
+  <script src="script.js"></script>
+  <script>
+    // Auto-scale iPhone frame to always fit the viewport (desktop only)
+    function scaleFrame() {
+      var frame = document.getElementById('deviceFrame');
+      if (!frame) return;
+      if (window.innerWidth < 900) {
+        frame.style.transform = '';
+        return;
+      }
+      var PHONE_H = 852;
+      var PHONE_W = 393;
+      var margin = 24;
+      var scaleH = (window.innerHeight - margin) / PHONE_H;
+      var scaleW = (window.innerWidth - margin) / PHONE_W;
+      var scale = Math.min(1, scaleH, scaleW);
+      frame.style.transform = 'scale(' + scale + ')';
+    }
+    scaleFrame();
+    window.addEventListener('resize', scaleFrame);
+  </script>
+</body>
+</html>
